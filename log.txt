@@ -1,0 +1,32 @@
+# noftalls: Boot halten, reset drücken
+esptool --chip=auto -p /dev/ttyACM0 chip_id
+pio device list
+esptool --chip esp32-s3 erase_flash
+
+Board Identification: Because PlatformIO lacks an official manifest for the specific ESP32-S3 Mini, using esp32-s3-devkitc-1 is the standard workaround. ￼
+￼
+PlatformIO Community
+ +1
+Framework Support: PlatformIO supports the ESP32-S3 via the Espressif 32 platform. However, it is known to have limitations with bleeding-edge features compared to the official Espressif IDF. ￼
+￼
+PlatformIO Community
+ +2
+USB CDC: The flag -DARDUINO_USB_CDC_ON_BOOT=1 enables the native USB CDC on boot, allowing the USB port to act as a Serial monitor without needing an external USB-to-UART bridge. ￼
+￼
+PlatformIO Community
+ +1
+o program an ESP32-S3 Mini in PlatformIO, use the generic esp32-s3-devkitc-1 board definition, as official dedicated profiles for the "Mini" do not exist natively. Configure your platformio.ini file with exact memory configurations and build flags to ensure it flashes and runs correctly. ￼
+￼
+PlatformIO Community
+ +1
+Configure your platformio.ini file as follows for standard models (adjust flash size if needed):
+ini
+[env:esp32-s3-devkitc-1]
+platform = espressif32
+board = esp32-s3-devkitc-1
+framework = arduino
+board_build.flash_size = 4MB
+board_build.partitions = default.csv
+build_flags = 
+    -DARDUINO_USB_CDC_ON_BOOT=1
+    -DBOARD_HAS_PSRAM
